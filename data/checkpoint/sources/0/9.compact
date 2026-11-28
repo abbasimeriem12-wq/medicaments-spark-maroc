@@ -1,0 +1,11 @@
+v1
+{"path":"file:///C:/Users/abbas/Desktop/medicaments-spark-maroc/data/stream_in/batch_000.csv","timestamp":1795872155714,"batchId":0}
+{"path":"file:///C:/Users/abbas/Desktop/medicaments-spark-maroc/data/stream_in/batch_001.csv","timestamp":1795872158718,"batchId":1}
+{"path":"file:///C:/Users/abbas/Desktop/medicaments-spark-maroc/data/stream_in/batch_002.csv","timestamp":1795872161728,"batchId":2}
+{"path":"file:///C:/Users/abbas/Desktop/medicaments-spark-maroc/data/stream_in/batch_003.csv","timestamp":1795872164733,"batchId":3}
+{"path":"file:///C:/Users/abbas/Desktop/medicaments-spark-maroc/data/stream_in/batch_004.csv","timestamp":1795872167741,"batchId":4}
+{"path":"file:///C:/Users/abbas/Desktop/medicaments-spark-maroc/data/stream_in/batch_005.csv","timestamp":1795872170753,"batchId":5}
+{"path":"file:///C:/Users/abbas/Desktop/medicaments-spark-maroc/data/stream_in/batch_006.csv","timestamp":1795872173766,"batchId":6}
+{"path":"file:///C:/Users/abbas/Desktop/medicaments-spark-maroc/data/stream_in/batch_007.csv","timestamp":1795872176783,"batchId":7}
+{"path":"file:///C:/Users/abbas/Desktop/medicaments-spark-maroc/data/stream_in/batch_008.csv","timestamp":1795872179796,"batchId":8}
+{"path":"file:///C:/Users/abbas/Desktop/medicaments-spark-maroc/data/stream_in/batch_009.csv","timestamp":1795872182808,"batchId":9}
