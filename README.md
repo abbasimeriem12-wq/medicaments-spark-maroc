@@ -3,7 +3,7 @@
 Mini-projet du contrôle **Processus décisionnel Big Data** (5ᵉ année IA & Data, EMSI).
 Pipeline complet **Spark Structured Streaming → Spark SQL → Spark MLlib**, intégré dans une application Streamlit dont le backend de traitement est Apache Spark.
 
-> **Groupe** : *Prénom NOM, Prénom NOM, Prénom NOM*
+> **Groupe** : *Meriem abbasi, Assia elkhettat*
 > **Enseignants** : Pr. Boubker Sbihi et Pr. Ghizlane Bouahouat
 
 ## 1. Problématique
