@@ -1,0 +1,7 @@
+data/bronze/
+data/checkpoint/
+data/stream_in/
+results/
+__pycache__/
+spark-warehouse/
+metastore_db/
