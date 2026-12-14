@@ -1,0 +1,126 @@
+{
+  "name": "Medicaments_End_to_End_Pipeline",
+  "email_notifications": {},
+  "webhook_notifications": {},
+  "timeout_seconds": 0,
+  "max_concurrent_runs": 1,
+  "tasks": [
+    {
+      "task_key": "Setup",
+      "run_if": "ALL_SUCCESS",
+      "notebook_task": {
+        "notebook_path": "/Users/assia.elkhattat.aek@gmail.com/medicaments-spark-maroc/databricks/00_setup",
+        "source": "WORKSPACE"
+      },
+      "timeout_seconds": 0,
+      "email_notifications": {},
+      "environment_key": "ml_mlib_mlflow_env",
+      "disabled": false
+    },
+    {
+      "task_key": "Data_Ingestion",
+      "depends_on": [
+        {
+          "task_key": "Setup"
+        }
+      ],
+      "run_if": "ALL_SUCCESS",
+      "notebook_task": {
+        "notebook_path": "/Users/assia.elkhattat.aek@gmail.com/medicaments-spark-maroc/databricks/01_ingestion",
+        "source": "WORKSPACE"
+      },
+      "timeout_seconds": 0,
+      "email_notifications": {},
+      "environment_key": "ml_mlib_mlflow_env",
+      "disabled": false
+    },
+    {
+      "task_key": "Structured_Streaming",
+      "depends_on": [
+        {
+          "task_key": "Data_Ingestion"
+        }
+      ],
+      "run_if": "ALL_SUCCESS",
+      "notebook_task": {
+        "notebook_path": "/Users/assia.elkhattat.aek@gmail.com/medicaments-spark-maroc/databricks/02_streaming",
+        "source": "WORKSPACE"
+      },
+      "timeout_seconds": 0,
+      "email_notifications": {},
+      "environment_key": "ml_mlib_mlflow_env",
+      "disabled": false
+    },
+    {
+      "task_key": "Spark_SQL",
+      "depends_on": [
+        {
+          "task_key": "Structured_Streaming"
+        }
+      ],
+      "run_if": "ALL_SUCCESS",
+      "notebook_task": {
+        "notebook_path": "/Users/assia.elkhattat.aek@gmail.com/medicaments-spark-maroc/databricks/03_spark_sql",
+        "source": "WORKSPACE"
+      },
+      "timeout_seconds": 0,
+      "email_notifications": {},
+      "environment_key": "ml_mlib_mlflow_env",
+      "disabled": false
+    },
+    {
+      "task_key": "Machine_Learning",
+      "depends_on": [
+        {
+          "task_key": "Spark_SQL"
+        }
+      ],
+      "run_if": "ALL_SUCCESS",
+      "notebook_task": {
+        "notebook_path": "/Users/assia.elkhattat.aek@gmail.com/medicaments-spark-maroc/databricks/04_machine_learning",
+        "source": "WORKSPACE"
+      },
+      "timeout_seconds": 0,
+      "email_notifications": {},
+      "environment_key": "ml_mlib_mlflow_env",
+      "disabled": false
+    },
+    {
+      "task_key": "Validation",
+      "depends_on": [
+        {
+          "task_key": "Machine_Learning"
+        }
+      ],
+      "run_if": "ALL_SUCCESS",
+      "notebook_task": {
+        "notebook_path": "/Users/assia.elkhattat.aek@gmail.com/medicaments-spark-maroc/databricks/05_validation",
+        "source": "WORKSPACE",
+        "base_parameters": {
+          "job_id": "{{job.id}}",
+          "job_run_id": "{{job.run_id}}",
+          "ml_task_run_id": "{{tasks.Machine_Learning.run_id}}"
+        }
+      },
+      "timeout_seconds": 0,
+      "email_notifications": {},
+      "environment_key": "ml_mlib_mlflow_env",
+      "disabled": false
+    }
+  ],
+  "queue": {
+    "enabled": true
+  },
+  "environments": [
+    {
+      "environment_key": "ml_mlib_mlflow_env",
+      "spec": {
+        "dependencies": [
+          "mlflow"
+        ],
+        "environment_version": "5"
+      }
+    }
+  ],
+  "performance_target": "PERFORMANCE_OPTIMIZED"
+}
