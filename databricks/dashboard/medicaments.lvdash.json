@@ -1,0 +1,1487 @@
+{
+  "datasets": [
+    {
+      "name": "6c82fb2b",
+      "displayName": "Summary Counts of Medicament Data Categories",
+      "queryLines": [
+        "SELECT\n",
+        "    (SELECT COUNT(*)\n",
+        "     FROM workspace.medicaments.bronze_medicaments)\n",
+        "     AS medicaments_ingeres,\n",
+        "\n",
+        "    (SELECT COUNT(*)\n",
+        "     FROM workspace.medicaments.silver_medicaments)\n",
+        "     AS medicaments_analyses,\n",
+        "\n",
+        "    (SELECT COUNT(*)\n",
+        "     FROM workspace.medicaments.gold_economies)\n",
+        "     AS substances_comparables,\n",
+        "\n",
+        "    (SELECT COUNT(*)\n",
+        "     FROM workspace.medicaments.gold_prix_atypiques)\n",
+        "     AS prix_atypiques"
+      ]
+    },
+    {
+      "name": "b2720ea4",
+      "displayName": "medicaments comparison gold dataset overview",
+      "queryLines": [
+        "SELECT *,\n",
+        "    nb * 1.0 / SUM(nb) OVER () AS pct_repartition\n",
+        "FROM workspace.medicaments.gold_comparaison"
+      ]
+    },
+    {
+      "name": "ec06e71e",
+      "displayName": "Top Ten Medicament Economies Summary",
+      "queryLines": [
+        "SELECT *\n",
+        "FROM workspace.medicaments.gold_economies\n",
+        "ORDER BY economie_pct DESC\n",
+        "LIMIT 10"
+      ]
+    },
+    {
+      "name": "11fd58f3",
+      "displayName": "Exceptional Medicament Price Analysis",
+      "queryLines": [
+        "SELECT *\n",
+        "FROM workspace.medicaments.gold_prix_atypiques\n",
+        "ORDER BY ABS(z_score) DESC"
+      ]
+    },
+    {
+      "name": "6c63ebbd",
+      "displayName": "Medicaments Price Summary Report",
+      "queryLines": [
+        "SELECT *\n",
+        "FROM workspace.medicaments.gold_cluster_summary\n",
+        "ORDER BY prix_moyen"
+      ]
+    },
+    {
+      "name": "7a243a2f",
+      "displayName": "Medicinal Metrics Overview for Machine Learning",
+      "queryLines": [
+        "SELECT *\n",
+        "FROM workspace.medicaments.gold_ml_metrics"
+      ]
+    },
+    {
+      "name": "bbf3daab",
+      "displayName": "Medicaments Ingestion Overview and Summary Data",
+      "queryLines": [
+        "SELECT\n",
+        "    source_file,\n",
+        "    COUNT(*) AS nb_medicaments,\n",
+        "    MIN(ingestion_timestamp) AS date_ingestion,\n",
+        "    SUM(COUNT(*)) OVER (\n",
+        "        ORDER BY source_file\n",
+        "    ) AS total_cumule\n",
+        "FROM workspace.medicaments.bronze_medicaments\n",
+        "GROUP BY source_file\n",
+        "ORDER BY source_file"
+      ]
+    },
+    {
+      "name": "72392bea",
+      "displayName": "Untitled dataset 7",
+      "queryLines": [
+        ""
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "fdc83d11",
+      "displayName": "Vue_décisionnelle",
+      "layout": [
+        {
+          "widget": {
+            "name": "a31fde80",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "b2720ea4",
+                  "fields": [
+                    {
+                      "name": "type",
+                      "expression": "`type`"
+                    },
+                    {
+                      "name": "avg(ppv_moyen)",
+                      "expression": "AVG(`ppv_moyen`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Prix moyen par type de médicament (MAD)",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "type",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(ppv_moyen)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "display": {
+                    "type": "all"
+                  },
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "counter_medicaments_ingeres",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "6c82fb2b",
+                  "fields": [
+                    {
+                      "name": "max(medicaments_ingeres)",
+                      "expression": "MAX(`medicaments_ingeres`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Médicaments ingérés",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(medicaments_ingeres)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "counter_medicaments_analyses",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "6c82fb2b",
+                  "fields": [
+                    {
+                      "name": "max(medicaments_analyses)",
+                      "expression": "MAX(`medicaments_analyses`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Médicaments analysés"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(medicaments_analyses)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "counter_substances_comparables",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "6c82fb2b",
+                  "fields": [
+                    {
+                      "name": "max(substances_comparables)",
+                      "expression": "MAX(`substances_comparables`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Substances comparables"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(substances_comparables)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "counter_prix_atypiques",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "6c82fb2b",
+                  "fields": [
+                    {
+                      "name": "max(prix_atypiques)",
+                      "expression": "MAX(`prix_atypiques`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Prix atypiques"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(prix_atypiques)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 2,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "pie_repartition_types",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "b2720ea4",
+                  "fields": [
+                    {
+                      "name": "sum(nb)",
+                      "expression": "SUM(`nb`)"
+                    },
+                    {
+                      "name": "type",
+                      "expression": "`type`"
+                    },
+                    {
+                      "name": "avg(pct_repartition)",
+                      "expression": "AVG(`pct_repartition`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Répartition princeps et génériques",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "sum(nb)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "type",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "display": {
+                    "type": "all"
+                  },
+                  "show": true,
+                  "text": {
+                    "fieldName": "avg(pct_repartition)",
+                    "format": {
+                      "decimalPlaces": {
+                        "places": 1,
+                        "type": "max"
+                      },
+                      "type": "number-percent"
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 4,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_reste_a_charge",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "b2720ea4",
+                  "fields": [
+                    {
+                      "name": "type",
+                      "expression": "`type`"
+                    },
+                    {
+                      "name": "avg(reste_a_charge_moyen)",
+                      "expression": "AVG(`reste_a_charge_moyen`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Reste à charge moyen (MAD)",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "type",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(reste_a_charge_moyen)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "display": {
+                    "type": "all"
+                  },
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 10,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_top10_economies",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ec06e71e",
+                  "fields": [
+                    {
+                      "name": "avg(economie_pct)",
+                      "expression": "AVG(`economie_pct`)"
+                    },
+                    {
+                      "name": "substance",
+                      "expression": "`substance`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Top 10 économies potentielles (%)",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "avg(economie_pct)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "substance",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 14,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "table_prix_atypiques",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "11fd58f3",
+                  "fields": [
+                    {
+                      "name": "nom",
+                      "expression": "`nom`"
+                    },
+                    {
+                      "name": "substance",
+                      "expression": "`substance`"
+                    },
+                    {
+                      "name": "forme",
+                      "expression": "`forme`"
+                    },
+                    {
+                      "name": "ppv",
+                      "expression": "`ppv`"
+                    },
+                    {
+                      "name": "z_score",
+                      "expression": "`z_score`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Prix atypiques détectés",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "nom"
+                  },
+                  {
+                    "fieldName": "substance"
+                  },
+                  {
+                    "fieldName": "forme"
+                  },
+                  {
+                    "fieldName": "ppv"
+                  },
+                  {
+                    "fieldName": "z_score"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 14,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_pct_rembourse",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "b2720ea4",
+                  "fields": [
+                    {
+                      "name": "type",
+                      "expression": "`type`"
+                    },
+                    {
+                      "name": "avg(pct_rembourse)",
+                      "expression": "AVG(`pct_rembourse`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Taux de remboursement moyen (%)",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "type",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(pct_rembourse)",
+                  "formatTemplate": "{{ @formatted }}%",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "display": {
+                    "type": "all"
+                  },
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 10,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "header_analyse",
+            "spec": {
+              "verticalAlign": "center",
+              "version": 1,
+              "widgetType": "text",
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "# Médicaments au Maroc :<span style=\"font-weight:400\"> Analyse des prix, remboursement et génériques </span>\n",
+                    "<p>&nbsp;</p>\n"
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "fa6ebdef",
+      "displayName": "Performance technique",
+      "layout": [
+        {
+          "widget": {
+            "name": "header_perf",
+            "spec": {
+              "verticalAlign": "center",
+              "version": 1,
+              "widgetType": "text",
+              "encodings": {
+                "text": {
+                  "fields": [],
+                  "lines": [
+                    "# Performance technique",
+                    "Ingestion Structured Streaming et performance des modèles — Random Forest & KMeans"
+                  ]
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "section_streaming",
+            "spec": {
+              "version": 1,
+              "widgetType": "text",
+              "encodings": {
+                "text": {
+                  "fields": [],
+                  "lines": [
+                    "## 1 · Structured Streaming — ingestion des données"
+                  ]
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 12,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "line_ingestion_cumulative",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "bbf3daab",
+                  "fields": [
+                    {
+                      "name": "date_ingestion",
+                      "expression": "`date_ingestion`"
+                    },
+                    {
+                      "name": "avg(total_cumule)",
+                      "expression": "AVG(`total_cumule`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Ingestion cumulative — Structured Streaming",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "date_ingestion",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(total_cumule)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_batch_ingestion",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "bbf3daab",
+                  "fields": [
+                    {
+                      "name": "source_file",
+                      "expression": "`source_file`"
+                    },
+                    {
+                      "name": "sum(nb_medicaments)",
+                      "expression": "SUM(`nb_medicaments`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Médicaments ingérés par batch",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "source_file",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(nb_medicaments)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "display": {
+                    "type": "all"
+                  },
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 3,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "section_rf",
+            "spec": {
+              "version": 1,
+              "widgetType": "text",
+              "encodings": {
+                "text": {
+                  "fields": [],
+                  "lines": [
+                    "## 2 · Random Forest — classification princeps / générique"
+                  ]
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 12,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "counter_rf_accuracy",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "7a243a2f",
+                  "fields": [
+                    {
+                      "name": "max(value)",
+                      "expression": "MAX(`value`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`model` IN ('RandomForest') AND `metric` IN ('accuracy')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Accuracy",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(value)",
+                  "format": {
+                    "decimalPlaces": {
+                      "places": 1,
+                      "type": "max"
+                    },
+                    "type": "number-percent"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 10,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "counter_rf_f1",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "7a243a2f",
+                  "fields": [
+                    {
+                      "name": "max(value)",
+                      "expression": "MAX(`value`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`model` IN ('RandomForest') AND `metric` IN ('f1')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "F1 Score",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(value)",
+                  "format": {
+                    "decimalPlaces": {
+                      "places": 1,
+                      "type": "max"
+                    },
+                    "type": "number-percent"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 10,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "counter_rf_auc",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "7a243a2f",
+                  "fields": [
+                    {
+                      "name": "max(value)",
+                      "expression": "MAX(`value`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`model` IN ('RandomForest') AND `metric` IN ('auc_roc')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "AUC ROC",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(value)",
+                  "format": {
+                    "decimalPlaces": {
+                      "places": 1,
+                      "type": "max"
+                    },
+                    "type": "number-percent"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 10,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_rf_metrics",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "7a243a2f",
+                  "fields": [
+                    {
+                      "name": "metric",
+                      "expression": "`metric`"
+                    },
+                    {
+                      "name": "avg(value)",
+                      "expression": "AVG(`value`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`model` IN ('RandomForest')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Random Forest — métriques de classification",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "metric",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(value)",
+                  "format": {
+                    "decimalPlaces": {
+                      "places": 1,
+                      "type": "max"
+                    },
+                    "type": "number-percent"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "display": {
+                    "type": "all"
+                  },
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 12,
+            "width": 12,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "section_kmeans",
+            "spec": {
+              "version": 1,
+              "widgetType": "text",
+              "encodings": {
+                "text": {
+                  "fields": [],
+                  "lines": [
+                    "## 3 · KMeans — segmentation des prix"
+                  ]
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 17,
+            "width": 12,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "counter_kmeans_silhouette",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "7a243a2f",
+                  "fields": [
+                    {
+                      "name": "max(value)",
+                      "expression": "MAX(`value`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`model` IN ('KMeans') AND `metric` IN ('silhouette')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Silhouette Score",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(value)",
+                  "format": {
+                    "decimalPlaces": {
+                      "places": 1,
+                      "type": "max"
+                    },
+                    "type": "number-percent"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 18,
+            "width": 4,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_cluster_nb",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "6c63ebbd",
+                  "fields": [
+                    {
+                      "name": "cluster",
+                      "expression": "`cluster`"
+                    },
+                    {
+                      "name": "sum(nb_medicaments)",
+                      "expression": "SUM(`nb_medicaments`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Médicaments par cluster",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "cluster",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(nb_medicaments)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "display": {
+                    "type": "all"
+                  },
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 18,
+            "width": 4,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_cluster_prix",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "6c63ebbd",
+                  "fields": [
+                    {
+                      "name": "cluster",
+                      "expression": "`cluster`"
+                    },
+                    {
+                      "name": "avg(prix_moyen)",
+                      "expression": "AVG(`prix_moyen`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Prix moyen par cluster (MAD)",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "cluster",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(prix_moyen)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "display": {
+                    "type": "all"
+                  },
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 18,
+            "width": 4,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "table_cluster_summary",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "6c63ebbd",
+                  "fields": [
+                    {
+                      "name": "cluster",
+                      "expression": "`cluster`"
+                    },
+                    {
+                      "name": "nb_medicaments",
+                      "expression": "`nb_medicaments`"
+                    },
+                    {
+                      "name": "prix_min",
+                      "expression": "`prix_min`"
+                    },
+                    {
+                      "name": "prix_max",
+                      "expression": "`prix_max`"
+                    },
+                    {
+                      "name": "prix_moyen",
+                      "expression": "`prix_moyen`"
+                    },
+                    {
+                      "name": "reste_a_charge_moyen",
+                      "expression": "`reste_a_charge_moyen`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Résumé des clusters de prix",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "cluster"
+                  },
+                  {
+                    "fieldName": "nb_medicaments"
+                  },
+                  {
+                    "fieldName": "prix_min",
+                    "format": {
+                      "abbreviation": "none",
+                      "currencyCode": "MAD",
+                      "decimalPlaces": {
+                        "places": 2,
+                        "type": "max"
+                      },
+                      "type": "number-currency"
+                    }
+                  },
+                  {
+                    "fieldName": "prix_max",
+                    "format": {
+                      "abbreviation": "none",
+                      "currencyCode": "MAD",
+                      "decimalPlaces": {
+                        "places": 2,
+                        "type": "max"
+                      },
+                      "type": "number-currency"
+                    }
+                  },
+                  {
+                    "fieldName": "prix_moyen",
+                    "format": {
+                      "abbreviation": "none",
+                      "currencyCode": "MAD",
+                      "decimalPlaces": {
+                        "places": 2,
+                        "type": "max"
+                      },
+                      "type": "number-currency"
+                    }
+                  },
+                  {
+                    "fieldName": "reste_a_charge_moyen",
+                    "format": {
+                      "abbreviation": "none",
+                      "currencyCode": "MAD",
+                      "decimalPlaces": {
+                        "places": 2,
+                        "type": "max"
+                      },
+                      "type": "number-currency"
+                    }
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 23,
+            "width": 12,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
